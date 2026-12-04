@@ -1,0 +1,12 @@
+{"seq":1,"stage":"build","event":"started","attempt":1}
+{"seq":2,"stage":"build","event":"succeeded"}
+{"seq":3,"stage":"test","event":"started","attempt":1}
+{"seq":4,"stage":"test","event":"failed"}
+{"seq":5,"stage":"cleanup","event":"started","attempt":1}
+{"seq":6,"stage":"cleanup","event":"succeeded"}
+{"seq":7,"stage":"notify","event":"started","attempt":1}
+{"seq":8,"stage":"notify","event":"effect","operation":"run:42:notify","idempotency_key":"notify/run-42"}
+{"seq":9,"stage":"notify","event":"succeeded"}
+{"seq":10,"stage":"test","event":"reset"}
+{"seq":11,"stage":"test","event":"started","attempt":2}
+{"seq":12,"stage":"test","event":"succeeded"}

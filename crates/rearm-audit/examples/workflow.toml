@@ -1,0 +1,18 @@
+version = 1
+
+[[stages]]
+id = "build"
+
+[[stages]]
+id = "test"
+needs = ["build"]
+
+[[stages]]
+id = "cleanup"
+needs = ["build", "test"]
+kind = "all_done"
+
+[[stages]]
+id = "notify"
+needs = ["cleanup"]
+effectful = true

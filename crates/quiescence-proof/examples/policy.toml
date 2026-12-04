@@ -1,0 +1,5 @@
+require_cleanup_ack = true
+require_terminal_receipt = true
+require_error_diagnostic = true
+forbid_detached_work = true
+max_cleanup_ms = 250

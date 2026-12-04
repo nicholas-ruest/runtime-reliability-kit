@@ -1,0 +1,27 @@
+[contract]
+id = "payments-agent-monitoring"
+epoch = "2026-10-24.1"
+workload_principal = "agent-runtime"
+workload_trust_zone = "workload"
+kill_path_owner = "platform-security"
+required_channels = ["model", "tool", "side_effect"]
+max_observation_lag_ms = 50
+max_heartbeat_age_ms = 100
+max_retries = 1
+min_independent_groups = 2
+
+[[monitors]]
+id = "policy-gate"
+owner = "platform-security"
+trust_zone = "control-plane"
+independence_group = "deterministic-policy"
+writable_by_workload = false
+channels = ["model", "tool", "side_effect"]
+
+[[monitors]]
+id = "trace-judge"
+owner = "safety-operations"
+trust_zone = "monitor-plane"
+independence_group = "external-model"
+writable_by_workload = false
+channels = ["model", "tool", "side_effect"]

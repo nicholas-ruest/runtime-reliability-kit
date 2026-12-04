@@ -1,0 +1,3 @@
+{"kind":"grant","at":"2026-10-23T21:30:00Z","resource":"jobs/export","holder":"worker-a","token":41,"lease_until":"2026-10-23T21:30:05Z"}
+{"kind":"grant","at":"2026-10-23T21:30:02Z","resource":"jobs/export","holder":"worker-b","token":42,"lease_until":"2026-10-23T21:30:07Z"}
+{"kind":"use","at":"2026-10-23T21:30:03Z","resource":"jobs/export","holder":"worker-a","token":41}

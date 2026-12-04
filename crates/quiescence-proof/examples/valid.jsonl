@@ -1,0 +1,5 @@
+{"stream":"request-42","seq":1,"at_ms":0,"kind":"opened","worker":"worker-a"}
+{"stream":"request-42","seq":2,"at_ms":4,"kind":"item"}
+{"stream":"request-42","seq":3,"at_ms":8,"kind":"producer_finished","outcome":"ok"}
+{"stream":"request-42","seq":4,"at_ms":11,"kind":"cleanup_ack","outcome":"ok"}
+{"stream":"request-42","seq":5,"at_ms":12,"kind":"terminal_receipt","outcome":"ok"}

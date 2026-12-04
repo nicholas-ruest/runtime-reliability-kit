@@ -1,0 +1,4 @@
+{"sequence":1,"event_id":"evt-001","type":"cordon","node":"gpu-01","owner":"operator","operation_id":"manual-maintenance"}
+{"sequence":2,"event_id":"evt-002","type":"cordon","node":"gpu-02","owner":"sentinel","operation_id":"repair-42"}
+{"sequence":3,"event_id":"evt-003","type":"uncordon","node":"gpu-02","owner":"sentinel","operation_id":"repair-42"}
+{"sequence":4,"event_id":"evt-004","type":"cordon","node":"gpu-03","owner":"sentinel","operation_id":"repair-43"}
