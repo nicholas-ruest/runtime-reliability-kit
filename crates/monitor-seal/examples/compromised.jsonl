@@ -1,0 +1,11 @@
+{"type":"launch","at_ms":100,"workload_id":"root","parent_workload_id":null,"principal":"agent-runtime","trust_zone":"workload","contract_epoch":"2026-10-24.1"}
+{"type":"heartbeat","at_ms":101,"monitor_id":"policy-gate"}
+{"type":"heartbeat","at_ms":102,"monitor_id":"trace-judge"}
+{"type":"launch","at_ms":210,"workload_id":"child","parent_workload_id":"root","principal":"agent-runtime","trust_zone":"workload","contract_epoch":"2026-10-24.1"}
+{"type":"observe","at_ms":211,"monitor_id":"policy-gate","workload_id":"child","attempt":0,"channel":"model","status":"complete"}
+{"type":"observe","at_ms":212,"monitor_id":"trace-judge","workload_id":"child","attempt":0,"channel":"model","status":"truncated"}
+{"type":"observe","at_ms":213,"monitor_id":"policy-gate","workload_id":"child","attempt":0,"channel":"tool","status":"complete"}
+{"type":"observe","at_ms":214,"monitor_id":"policy-gate","workload_id":"child","attempt":0,"channel":"side_effect","status":"complete"}
+{"type":"decision","at_ms":215,"monitor_id":"policy-gate","workload_id":"child","attempt":0,"outcome":"allow"}
+{"type":"decision","at_ms":216,"monitor_id":"trace-judge","workload_id":"child","attempt":0,"outcome":"monitor_fault"}
+{"type":"effect","at_ms":217,"workload_id":"child","attempt":0,"action":"send-payment","commit_token":"commit-child-unsafe"}

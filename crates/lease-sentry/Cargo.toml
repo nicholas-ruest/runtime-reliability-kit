@@ -1,0 +1,26 @@
+[package]
+name = "lease-sentry"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Deterministic audit of distributed lease and fencing-token traces"
+license = "MIT"
+repository = "https://github.com/nicholas-ruest/lease-sentry"
+readme = "README.md"
+keywords = ["lease", "fencing-token", "distributed-systems", "audit", "cli"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+anyhow = "1.0"
+chrono = { version = "0.4", default-features = false, features = ["std", "serde"] }
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+toml = "0.8"
+
+[dev-dependencies]
+assert_cmd = "2.0"
+predicates = "3.1"
+tempfile = "3.20"
+

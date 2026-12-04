@@ -1,0 +1,74 @@
+[
+  {
+    "name": "cordon-budget",
+    "repository": "https://github.com/nicholas-ruest/cordon-budget",
+    "revision": "e783bf4283cc100b2a1fb769bc98d8c5bce5d9e0",
+    "license": "MIT",
+    "description": "Replay fleet cordon events against ownership, idempotency, and standing-budget invariants",
+    "changes": "CLI moved into shared module; original binary delegates to it. Domain library unchanged except module export. Release profile centralized; deprecated test binary lookup modernized."
+  },
+  {
+    "name": "fallback-lint",
+    "repository": "https://github.com/nicholas-ruest/fallback-lint",
+    "revision": "54dd14a7caf038d9660a5be7acfd3e05c846db81",
+    "license": "MIT",
+    "description": "Audit ordered backend fallback ladders for policy drift and outage dead ends",
+    "changes": "CLI moved into shared module; original binary delegates to it. Domain library unchanged except module export. Release profile centralized; deprecated test binary lookup modernized."
+  },
+  {
+    "name": "epoch-envelope",
+    "repository": "https://github.com/nicholas-ruest/epoch-envelope",
+    "revision": "f31f52a11adff4001f2019bfed508340ca4f7045",
+    "license": "MIT",
+    "description": "Fail-closed audits for epoch-bound reliability and resource envelopes",
+    "changes": "CLI moved into shared module; original binary delegates to it. Domain library unchanged except module export. Release profile centralized; deprecated test binary lookup modernized."
+  },
+  {
+    "name": "lease-lint",
+    "repository": "https://github.com/nicholas-ruest/lease-lint",
+    "revision": "c818a9cdaa228b1a3dae008c0a111f70fc1ba5d2",
+    "license": "MIT",
+    "description": "Audit lease and fencing-token event streams for stale-owner actions",
+    "changes": "CLI moved into shared module; original binary delegates to it. Domain library unchanged except module export. Release profile centralized; deprecated test binary lookup modernized."
+  },
+  {
+    "name": "lease-sentry",
+    "repository": "https://github.com/nicholas-ruest/lease-sentry",
+    "revision": "23dff2c9765382663de059ae88e2a2e6347211b5",
+    "license": "MIT",
+    "description": "Deterministic audit of distributed lease and fencing-token traces",
+    "changes": "CLI moved into shared module; original binary delegates to it. Domain library unchanged except module export. Release profile centralized; deprecated test binary lookup modernized."
+  },
+  {
+    "name": "quiescence-proof",
+    "repository": "https://github.com/nicholas-ruest/quiescence-proof",
+    "revision": "12e187aef8f103aad8b2d66f3a9ec88faeaac940",
+    "license": "MIT",
+    "description": "Audit async stream traces for cleanup-complete terminal receipts",
+    "changes": "CLI moved into shared module; original binary delegates to it. Domain library unchanged except module export. Release profile centralized; deprecated test binary lookup modernized."
+  },
+  {
+    "name": "rearm-audit",
+    "repository": "https://github.com/nicholas-ruest/rearm-audit",
+    "revision": "d37129469fe390749ef26ec583574397f65a594a",
+    "license": "MIT",
+    "description": "Audit workflow traces for stale ALL_DONE barriers and duplicate effects",
+    "changes": "CLI moved into shared module; original binary delegates to it. Domain library unchanged except module export. Release profile centralized; deprecated test binary lookup modernized."
+  },
+  {
+    "name": "effect-pair",
+    "repository": "https://github.com/nicholas-ruest/effect-pair",
+    "revision": "7492e74b0c016a59d0e6544c66adce2429121349",
+    "license": "MIT",
+    "description": "Fail-closed comparison of baseline and candidate sandbox side-effect traces",
+    "changes": "CLI moved into shared module; original binary delegates to it. Domain library unchanged except module export. Release profile centralized; deprecated test binary lookup modernized."
+  },
+  {
+    "name": "monitor-seal",
+    "repository": "https://github.com/nicholas-ruest/monitor-seal",
+    "revision": "7f70562afe114dadbeb651bbc177226ee8521d01",
+    "license": "MIT",
+    "description": "Fail-closed auditing of monitor-authority coverage before side effects",
+    "changes": "CLI moved into shared module; original binary delegates to it. Domain library unchanged except module export. Release profile centralized; deprecated test binary lookup modernized."
+  }
+]

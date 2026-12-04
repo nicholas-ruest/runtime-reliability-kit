@@ -1,0 +1,17 @@
+name: Rust kit
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned toolchain
+        run: rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy
+      - run: bash scripts/check.sh
+      - run: cargo build --release --locked -p runtime-reliability-kit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: runtime-reliability-kit-linux-x86_64
+          path: target/release/runtime-reliability-kit

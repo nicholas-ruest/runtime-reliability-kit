@@ -1,0 +1,37 @@
+[package]
+name = "runtime-reliability-kit"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Runtime Reliability Kit: 9 tools in one Rust executable"
+license = "MIT"
+repository = "https://github.com/nicholas-ruest/runtime-reliability-kit"
+
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[dependencies]
+clap = "4.5"
+cordon-budget = { path = "crates/cordon-budget" }
+fallback-lint = { path = "crates/fallback-lint" }
+epoch-envelope = { path = "crates/epoch-envelope" }
+lease-lint = { path = "crates/lease-lint" }
+lease-sentry = { path = "crates/lease-sentry" }
+quiescence-proof = { path = "crates/quiescence-proof" }
+rearm-audit = { path = "crates/rearm-audit" }
+effect-pair = { path = "crates/effect-pair" }
+monitor-seal = { path = "crates/monitor-seal" }
+
+[dev-dependencies]
+assert_cmd = "2"
+predicates = "3"
+tempfile = "3.23"
+serde_json = "1"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+
+[lints.rust]
+unsafe_code = "forbid"

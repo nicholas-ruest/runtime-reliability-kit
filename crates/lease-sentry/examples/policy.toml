@@ -1,0 +1,2 @@
+# The maximum interval accepted for any new grant or renewal.
+max_lease_ms = 10000

@@ -1,0 +1,5 @@
+{"kind":"grant","at":"2026-10-23T21:30:00Z","resource":"jobs/export","holder":"worker-a","token":41,"lease_until":"2026-10-23T21:30:05Z"}
+{"kind":"use","at":"2026-10-23T21:30:01Z","resource":"jobs/export","holder":"worker-a","token":41}
+{"kind":"renew","at":"2026-10-23T21:30:03Z","resource":"jobs/export","holder":"worker-a","token":41,"lease_until":"2026-10-23T21:30:09Z"}
+{"kind":"use","at":"2026-10-23T21:30:06Z","resource":"jobs/export","holder":"worker-a","token":41}
+{"kind":"release","at":"2026-10-23T21:30:08Z","resource":"jobs/export","holder":"worker-a","token":41}
