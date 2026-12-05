@@ -1,0 +1,63 @@
+name: Package readiness
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  crates:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        run: rustup toolchain install 1.100.1 --profile minimal
+      - name: Verify every crate archive
+        run: bash scripts/package-crates.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crates
+          path: target/package/*.crate
+          if-no-files-found: error
+  npm:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-x64
+            target: x86_64-unknown-linux-gnu
+            runner: ubuntu-24.04
+          - platform: linux-arm64
+            target: aarch64-unknown-linux-gnu
+            runner: ubuntu-24.04-arm
+          - platform: darwin-x64
+            target: x86_64-apple-darwin
+            runner: macos-15-intel
+          - platform: darwin-arm64
+            target: aarch64-apple-darwin
+            runner: macos-15
+          - platform: win32-x64
+            target: x86_64-pc-windows-msvc
+            runner: windows-2022
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Rust
+        run: rustup toolchain install 1.100.1 --profile minimal
+      - name: Build native executable
+        run: cargo build --release --locked --target ${{ matrix.target }} -p runtime-reliability-kit
+      - name: Build npm tarballs (no publishing)
+        run: node scripts/package-npm.cjs ${{ matrix.platform }}
+      - name: Install and exercise the packed packages
+        run: node scripts/test-npm.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-${{ matrix.platform }}
+          path: |
+            dist/${{ matrix.platform }}/*.tgz
+            dist/${{ matrix.platform }}/artifacts.json
+          if-no-files-found: error

@@ -1,0 +1,38 @@
+{
+  "name": "@nicholas-ruest/runtime-reliability-kit",
+  "version": "0.1.0",
+  "description": "Runtime Reliability Kit: 9 tools in one Rust executable",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicholas-ruest/runtime-reliability-kit.git",
+    "directory": "npm"
+  },
+  "homepage": "https://github.com/nicholas-ruest/runtime-reliability-kit#readme",
+  "bugs": {
+    "url": "https://github.com/nicholas-ruest/runtime-reliability-kit/issues"
+  },
+  "bin": {
+    "runtime-reliability-kit": "bin/cli.cjs"
+  },
+  "files": [
+    "bin/",
+    "platforms.json",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "optionalDependencies": {
+    "@nicholas-ruest/runtime-reliability-kit-linux-x64": "0.1.0",
+    "@nicholas-ruest/runtime-reliability-kit-linux-arm64": "0.1.0",
+    "@nicholas-ruest/runtime-reliability-kit-darwin-x64": "0.1.0",
+    "@nicholas-ruest/runtime-reliability-kit-darwin-arm64": "0.1.0",
+    "@nicholas-ruest/runtime-reliability-kit-win32-x64": "0.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

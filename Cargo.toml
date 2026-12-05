@@ -7,21 +7,26 @@ description = "Runtime Reliability Kit: 9 tools in one Rust executable"
 license = "MIT"
 repository = "https://github.com/nicholas-ruest/runtime-reliability-kit"
 
+readme = "README.md"
+keywords = ["cli", "toolkit", "rust"]
+categories = ["command-line-utilities"]
+exclude = ["npm/**", "dist/**", "target/**", ".github/**"]
+
 [workspace]
 resolver = "3"
 members = ["crates/*"]
 
 [dependencies]
 clap = "4.5"
-cordon-budget = { path = "crates/cordon-budget" }
-fallback-lint = { path = "crates/fallback-lint" }
-epoch-envelope = { path = "crates/epoch-envelope" }
-lease-lint = { path = "crates/lease-lint" }
-lease-sentry = { path = "crates/lease-sentry" }
-quiescence-proof = { path = "crates/quiescence-proof" }
-rearm-audit = { path = "crates/rearm-audit" }
-effect-pair = { path = "crates/effect-pair" }
-monitor-seal = { path = "crates/monitor-seal" }
+cordon-budget = { path = "crates/cordon-budget", version = "=0.1.0" }
+fallback-lint = { path = "crates/fallback-lint", version = "=0.1.0" }
+epoch-envelope = { path = "crates/epoch-envelope", version = "=0.1.0" }
+lease-lint = { path = "crates/lease-lint", version = "=0.1.0" }
+lease-sentry = { path = "crates/lease-sentry", version = "=0.1.0" }
+quiescence-proof = { path = "crates/quiescence-proof", version = "=0.1.0" }
+rearm-audit = { path = "crates/rearm-audit", version = "=0.1.0" }
+effect-pair = { path = "crates/effect-pair", version = "=0.1.0" }
+monitor-seal = { path = "crates/monitor-seal", version = "=0.1.0" }
 
 [dev-dependencies]
 assert_cmd = "2"

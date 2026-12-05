@@ -64,6 +64,10 @@ The executable is installed in Cargo’s bin directory, commonly `$HOME/.cargo/b
 
 For repeatable deployments, use `--rev <full-commit-sha>` in place of `--branch main`. Keep that revision, `Cargo.lock`, the toolchain version, your input files, and policy files with your run record. A moving branch is convenient for exploration; an immutable revision is necessary to identify exactly what you ran.
 
+## Registry packaging
+
+crates.io and npm release preparation is implemented. Publication is manual and is not triggered by a commit or tag. See [publishing instructions](docs/publishing.md) for workspace crate archives, five native npm platforms, artifact checks, and the dependency-first publish order. Until registry publication, use the Git installation above.
+
 ## Command reference
 
 | Invocation | Responsibility | Documentation |

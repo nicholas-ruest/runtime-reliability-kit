@@ -1,0 +1,41 @@
+{
+  "kit": "runtime-reliability-kit",
+  "components": [
+    {
+      "name": "cordon-budget",
+      "version": "0.1.0"
+    },
+    {
+      "name": "fallback-lint",
+      "version": "0.1.0"
+    },
+    {
+      "name": "epoch-envelope",
+      "version": "0.1.0"
+    },
+    {
+      "name": "lease-lint",
+      "version": "0.1.0"
+    },
+    {
+      "name": "lease-sentry",
+      "version": "0.1.0"
+    },
+    {
+      "name": "quiescence-proof",
+      "version": "0.1.0"
+    },
+    {
+      "name": "rearm-audit",
+      "version": "0.1.0"
+    },
+    {
+      "name": "effect-pair",
+      "version": "0.1.0"
+    },
+    {
+      "name": "monitor-seal",
+      "version": "0.1.0"
+    }
+  ]
+}
