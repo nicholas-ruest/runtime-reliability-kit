@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const cp = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const config = require('../release.json');
 const pkg = require('../npm/package.json');
@@ -18,13 +19,17 @@ function add(source, expected) {
  const digest = crypto.createHash('sha256').update(bytes).digest('hex');
  if (expected && expected !== digest) throw new Error(`Checksum mismatch: ${file}`);
  if (hashes.has(file)) {
-  if (hashes.get(file) !== digest) throw new Error(`Duplicate artifact differs across runners: ${file}`);
+  if (hashes.get(file) !== digest) {
+    // npm on Windows omits the Unix executable bit; compare every file byte
+    // and allowed mode before retaining the executable Linux launcher archive.
+    cp.execFileSync('python3',[path.join(__dirname,'compare-launchers.py'),path.join(output,file),source],{stdio:'inherit'});
+  }
   return;
  }
  fs.copyFileSync(source,path.join(output,file));hashes.set(file,digest);
 }
 let commit;
-for (const [key,platform] of Object.entries(platforms)) {
+for (const [key,platform] of Object.entries(platforms).sort(([a],[b])=>a==='linux-x64'?-1:b==='linux-x64'?1:a.localeCompare(b))) {
  const directory = path.join(input,`npm-${key}`);
  const manifest = JSON.parse(fs.readFileSync(path.join(directory,'artifacts.json'),'utf8'));
  if (manifest.platform !== key || (commit && manifest.commit !== commit)) throw new Error('Artifacts come from different platforms or revisions.');
