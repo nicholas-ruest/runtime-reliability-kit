@@ -25,6 +25,9 @@ try {
   assert.equal(result.status,0,`${args.join(' ')}: ${result.stderr}`);
   assert.ok(result.stdout.length>0);
  }
+ const shim = cp.spawnSync(process.execPath,[npmCli,'exec','--offline','--',config.kit,'--help'],{cwd:temp,encoding:'utf8'});
+ assert.equal(shim.status,0,shim.stderr);
+ assert.ok(shim.stdout.includes(config.kit));
  const invalid = cp.spawnSync(process.execPath,[command,'__invalid_command__'],{encoding:'utf8'});
  assert.equal(invalid.status,2,'Rust usage exit code must survive launcher');
  const platform = require('../npm/platforms.json')[key];
